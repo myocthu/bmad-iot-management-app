@@ -1,0 +1,5 @@
+[agent]
+persistent_facts = [
+  "file:{project-root}/_bmad-output/planning-artifacts/ux-designs/**/DESIGN.md",
+  "file:{project-root}/_bmad-output/planning-artifacts/ux-designs/**/EXPERIENCE.md",
+]

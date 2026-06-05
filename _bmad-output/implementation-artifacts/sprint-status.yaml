@@ -1,0 +1,157 @@
+# generated: 2026-06-02
+# last_updated: 2026-06-02
+# project: iot-management-app
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories should be worked in order (each epic builds on the previous)
+# - Epic 3 is a HARD GATE before Epic 4 — do not start Epic 4 until Epic 3 AC is signed off
+# - Epic 5 depends on Epic 4 migration (DeviceType FK) — verify before starting
+# - Epics 5-7 can be parallelized once Epic 4 pattern is validated
+# - Epic 8b (RBAC) does a retroactive pass on Epics 4-7 handlers — budget explicitly
+# - Dev moves story to 'review', then runs code-review (fresh context recommended)
+
+generated: 2026-06-02
+last_updated: 2026-06-03
+project: iot-management-app
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+
+  # ─────────────────────────────────────────────────────────────
+  # EPIC 1: Foundation Infrastructure
+  # All shared packages, migration tooling, office tenancy
+  # scaffolding, auth middleware, and API contracts in place.
+  # ─────────────────────────────────────────────────────────────
+  epic-1: in-progress
+  1-1-backend-shared-packages-clock-errors-migration-tooling: ready-for-dev
+  1-2-offices-table-and-office-id-migrations: backlog
+  1-3-auth-middleware-jwt-validation-and-office-id-extraction: backlog
+  1-4-api-error-envelope-and-frontend-typescript-types: backlog
+  1-5-developer-tooling-swaggo-and-bundle-analyzer: backlog
+  epic-1-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # EPIC 2: Authenticated Navigation & Layout
+  # Fleet staff can sign in, navigate sidebar, and see
+  # proper loading/error/forbidden states.
+  # ─────────────────────────────────────────────────────────────
+  epic-2: backlog
+  2-1-mui-theme-and-dual-color-system: backlog
+  2-2-login-page-and-cognito-authentication-flow: backlog
+  2-3-authenticated-layout-sidebar-navigation-and-route-guards: backlog
+  2-4-global-loading-error-and-forbidden-states: backlog
+  2-5-dashboard-shell: backlog
+  epic-2-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # EPIC 3: Shared UI Component Library  ⚠️ HARD GATE before Epic 4
+  # ReactTable, CustomButton, CustomTextField with stable
+  # exported TypeScript contracts consumed by all domain modules.
+  # ─────────────────────────────────────────────────────────────
+  epic-3: backlog
+  3-1-custombutton-and-customtextfield-components: backlog
+  3-2-reacttable-component-with-pagination-filtering-and-action-cells: backlog
+  3-3-form-layout-standards-and-framer-motion-entry-animations: backlog
+  epic-3-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # EPIC 4: Device Type Management  (template epic — validate pattern)
+  # Fleet administrators can manage the hardware device type
+  # catalogue. No office scoping, hard delete.
+  # ─────────────────────────────────────────────────────────────
+  epic-4: backlog
+  4-1-device-type-backend-model-migration-repository-and-usecase: backlog
+  4-2-device-type-api-handler-routes-and-swaggo-annotations: backlog
+  4-3-device-type-frontend-list-view: backlog
+  4-4-device-type-frontend-create-and-edit-forms: backlog
+  4-5-device-type-frontend-delete-confirmation: backlog
+  epic-4-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # EPIC 5: Stock/Inventory Management
+  # Fleet operations staff can track hardware inventory
+  # scoped by office with full audit trail.
+  # Depends on: Epic 4 (DeviceType FK)
+  # ─────────────────────────────────────────────────────────────
+  epic-5: backlog
+  5-1-stock-backend-model-migration-repository-and-usecase: backlog
+  5-2-stock-api-handler-routes-and-swaggo-annotations: backlog
+  5-3-stock-frontend-list-view: backlog
+  5-4-stock-frontend-create-and-edit-forms: backlog
+  5-5-stock-frontend-soft-delete: backlog
+  epic-5-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # EPIC 6: Unit/Site Management
+  # Fleet operations staff can manage deployment units/sites
+  # scoped by office with full audit trail.
+  # ─────────────────────────────────────────────────────────────
+  epic-6: backlog
+  6-1-unit-backend-model-migration-repository-and-usecase: backlog
+  6-2-unit-api-handler-routes-and-swaggo-annotations: backlog
+  6-3-unit-frontend-list-view-create-edit-and-delete: backlog
+  epic-6-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # EPIC 7: Package & Contract Management
+  # Fleet operations staff can manage service packages/contracts
+  # scoped by office with full audit trail.
+  # ─────────────────────────────────────────────────────────────
+  epic-7: backlog
+  7-1-package-backend-model-migration-repository-and-usecase: backlog
+  7-2-package-api-handler-routes-and-swaggo-annotations: backlog
+  7-3-package-frontend-list-view-create-edit-and-delete: backlog
+  epic-7-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # EPIC 8a: User Management & Cognito Invitation
+  # Fleet administrators can manage users, invite staff via
+  # Cognito email, soft-delete — all scoped by office.
+  # ─────────────────────────────────────────────────────────────
+  epic-8a: backlog
+  8a-1-user-backend-model-migration-repository-and-usecase: backlog
+  8a-2-cognito-user-invitation-backend: backlog
+  8a-3-user-api-handler-routes-and-swaggo-annotations: backlog
+  8a-4-user-frontend-list-view-edit-and-soft-delete: backlog
+  epic-8a-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # EPIC 8b: RBAC & Permission Enforcement
+  # Fleet administrators can assign roles; system enforces
+  # access via retroactive middleware guards on Epics 4-7.
+  # ─────────────────────────────────────────────────────────────
+  epic-8b: backlog
+  8b-1-permission-backend-model-migration-repository-and-usecase: backlog
+  8b-2-permission-middleware-retroactive-handler-guards: backlog
+  8b-3-permission-api-handler-routes-and-swaggo-annotations: backlog
+  8b-4-permission-frontend-management-ui: backlog
+  epic-8b-retrospective: optional
